@@ -1,133 +1,282 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Overlay Mabar Penurun Bintang</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Running Text - Mabar Penurun Bintang</title>
+
 <style>
-  :root {
-    --gold: #f4d58a;
-    --gold-bright: #ffe8ad;
-    --white: #f7f5ef;
-    --line: rgba(244, 213, 138, .55);
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  width: min(94vw, 1120px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.banner {
+  --panel: linear-gradient(105deg, #10151d 0%, #202936 58%, #111820 100%);
+  --accent: #ffcf55;
+  --accent2: #ffd15c;
+  --shine: rgba(255,215,100,.55);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  color: #fff;
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0,0,0,.38);
+  animation: colorCycle 12s infinite;
+}
+
+/* RUNNING TEXT */
+
+.follow-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+  background: rgba(0,0,0,.22);
+  padding: 10px 14px;
+}
+
+.marquee-window {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-flex;
+  width: max-content;
+  align-items: center;
+  /* Teks lebih panjang, jadi durasi dinaikkan agar kecepatan tetap terasa sama */
+  animation: marquee 54s linear infinite;
+}
+
+.marquee-text {
+  padding-right: 65px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-shadow: 0 1px 4px #000;
+}
+
+.marquee-text span {
+  color: var(--accent2);
+}
+
+/* =================================
+    SAPUAN CAHAYA LEMBUT BERLAPIS
+    ================================= */
+
+.light-sweep {
+  position: absolute;
+  top: -80%;
+  bottom: -80%;
+  left: -45%;
+  width: 27%;
+  height: 260%;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255,255,255,.015) 12%,
+      rgba(255,255,255,.08) 28%,
+      rgba(255,255,255,.24) 43%,
+      rgba(255,255,255,.48) 50%,
+      rgba(255,255,255,.24) 57%,
+      rgba(255,255,255,.08) 72%,
+      rgba(255,255,255,.015) 88%,
+      transparent 100%
+    );
+  filter: blur(13px);
+  opacity: 0;
+  transform: translateX(-180%) skewX(-18deg);
+  mix-blend-mode: screen;
+  animation: softSweep 6.4s linear infinite;
+}
+
+.light-sweep.two {
+  width: 23%;
+  filter: blur(17px);
+  animation-delay: -1.6s;
+}
+
+.light-sweep.three {
+  width: 30%;
+  filter: blur(20px);
+  animation-delay: -3.2s;
+}
+
+.light-sweep.four {
+  width: 20%;
+  filter: blur(14px);
+  animation-delay: -4.8s;
+}
+
+@keyframes softSweep {
+  0% {
+    transform: translateX(-180%) skewX(-18deg);
+    opacity: 0;
   }
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0; width: 100%; height: 100%;
-    background: transparent; overflow: hidden;
-    font-family: Arial, Helvetica, sans-serif;
+  8% {
+    opacity: .48;
   }
-  .stage {
-    width: 100vw; height: 100vh;
-    display: flex; align-items: center; justify-content: center;
-    padding: 16px;
+  45% {
+    opacity: .62;
   }
-  .panel {
-    position: relative;
-    width: min(700px, 94vw);
-    padding: 17px 25px 19px;
-    color: var(--white);
-    background: linear-gradient(135deg, rgba(9,12,19,.94), rgba(22,25,33,.89));
-    border: 1.5px solid var(--line);
-    border-radius: 15px;
-    box-shadow: 0 10px 32px rgba(0,0,0,.32), inset 0 0 22px rgba(244,213,138,.045);
-    overflow: hidden;
+  88% {
+    opacity: .42;
   }
-  .panel::before {
-    content: ""; position: absolute; inset: 5px;
-    border: 1px solid rgba(244,213,138,.16);
-    border-radius: 10px; pointer-events: none;
+  100% {
+    transform: translateX(650%) skewX(-18deg);
+    opacity: 0;
   }
-  .panel::after {
-    content: ""; position: absolute; top: 0; left: 32%; width: 36%; height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
-    box-shadow: 0 0 10px var(--gold);
+}
+
+/* GLOW LEMBUT */
+
+.light-glow {
+  position: absolute;
+  top: -100%;
+  bottom: -100%;
+  left: -45%;
+  width: 42%;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.025),
+    var(--shine),
+    rgba(255,255,255,.12),
+    transparent
+  );
+  filter: blur(24px);
+  opacity: 0;
+  transform: translateX(-180%) skewX(-18deg);
+  mix-blend-mode: screen;
+  animation: glowSweep 8s linear infinite;
+}
+
+.light-glow.two {
+  animation-delay: -4s;
+  width: 35%;
+  filter: blur(28px);
+}
+
+@keyframes glowSweep {
+  0% {
+    transform: translateX(-180%) skewX(-18deg);
+    opacity: 0;
   }
-  .eyebrow {
-    margin: 0 0 5px; color: var(--gold);
-    font-size: 10px; font-weight: 700; letter-spacing: .27em;
-    text-transform: uppercase;
+  12% {
+    opacity: .45;
   }
-  h1 {
-    margin: 0; color: var(--gold-bright);
-    font-size: clamp(23px, 4vw, 36px);
-    line-height: 1.05; font-weight: 900; letter-spacing: .025em;
-    text-transform: uppercase;
-    text-shadow: 0 2px 14px rgba(244,213,138,.18);
+  85% {
+    opacity: .4;
   }
-  .rule {
-    width: 64px; height: 2px; margin: 10px 0 11px;
-    background: linear-gradient(90deg, var(--gold), transparent);
+  100% {
+    transform: translateX(500%) skewX(-18deg);
+    opacity: 0;
   }
-  .offers {
-    display: flex; flex-direction: column; gap: 7px;
-    max-width: 440px;
+}
+
+/* SIKLUS WARNA */
+
+@keyframes colorCycle {
+  0%, 24.99% {
+    --panel: linear-gradient(105deg,#10151d 0%,#202936 58%,#111820 100%);
+    --accent: #ffcf55;
+    --accent2: #ffd15c;
+    --shine: rgba(255,215,100,.55);
   }
-  .offer {
-    min-height: 38px;
-    display: flex; align-items: center; justify-content: flex-start;
-    gap: 13px; padding: 7px 12px;
-    border: 1px solid rgba(244,213,138,.28);
-    border-radius: 8px;
-    background: linear-gradient(90deg, rgba(255,255,255,.075), rgba(255,255,255,.018));
-    text-align: left;
-    font-size: clamp(15px, 2vw, 19px);
-    font-weight: 800; line-height: 1.15;
+  25%, 49.99% {
+    --panel: linear-gradient(105deg,#09182d 0%,#183b65 58%,#0b1b30 100%);
+    --accent: #7bd5ff;
+    --accent2: #9bdfff;
+    --shine: rgba(80,180,255,.65);
   }
-  .price {
-    flex: 0 0 52px;
-    color: var(--gold-bright);
-    text-align: left;
-    text-shadow: 0 0 10px rgba(244,213,138,.18);
+  50%, 74.99% {
+    --panel: linear-gradient(105deg,#080808 0%,#292216 38%,#806020 72%,#090909 100%);
+    --accent: #f5d98a;
+    --accent2: #ffdf91;
+    --shine: rgba(255,211,112,.75);
   }
-  .detail { color: var(--white); text-align: left; }
-  .payment-info {
-    margin: 11px 0 0;
-    padding-top: 9px;
-    border-top: 1px solid rgba(244,213,138,.22);
-    color: #ddd8cd;
-    font-size: clamp(11px, 1.55vw, 13px);
-    line-height: 1.4;
-    font-weight: 600;
-    letter-spacing: .01em;
-    text-align: left;
+  75%, 99.99% {
+    --panel: linear-gradient(105deg,#071d1b 0%,#124b46 48%,#092824 100%);
+    --accent: #8affdf;
+    --accent2: #aaffeb;
+    --shine: rgba(75,255,220,.75);
   }
-  .payment-info strong {
-    color: var(--gold-bright);
-    font-weight: 800;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
   }
-  .spark {
-    position: absolute; width: 3px; height: 3px; border-radius: 50%;
-    background: var(--gold-bright);
-    box-shadow: 0 0 7px 2px rgba(244,213,138,.4);
-    animation: twinkle 2.8s ease-in-out infinite;
-    pointer-events: none;
+  100% {
+    transform: translateX(-50%);
   }
-  .s1 { top: 22%; right: 8%; }
-  .s2 { bottom: 18%; right: 13%; animation-delay: 1s; }
-  @keyframes twinkle {
-    0%,100% { opacity: .2; transform: scale(.7); }
-    50% { opacity: 1; transform: scale(1.5); }
-  }
-  @media (max-width: 520px) {
-    .panel { padding: 15px 17px 17px; }
-    .offers { max-width: 100%; }
-  }
+}
 </style>
 </head>
+
 <body>
-  <main class="stage">
-    <section class="panel" aria-label="Informasi mabar">
-      <span class="spark s1"></span><span class="spark s2"></span>
-      <p class="eyebrow">Mobile Legends • Open Party</p>
-      <h1>Mabar Penurun Bintang</h1>
-      <div class="rule"></div>
-      <div class="offers">
-        <div class="offer"><span class="price">2K</span><span class="detail">Auto Masuk Lobby</span></div>
-        <div class="offer"><span class="price">10K</span><span class="detail">Sepuasnya</span></div>
+
+<div class="stage">
+
+  <section class="banner">
+
+    <!-- SAPUAN CAHAYA -->
+    <div class="light-glow"></div>
+    <div class="light-glow two"></div>
+
+    <div class="light-sweep one"></div>
+    <div class="light-sweep two"></div>
+    <div class="light-sweep three"></div>
+    <div class="light-sweep four"></div>
+
+    <!-- RUNNING TEXT -->
+    <div class="follow-bar">
+      <div class="marquee-window">
+        <div class="marquee-track">
+          <div class="marquee-text">
+            MABAR <span>PENURUN BINTANG</span> • 2K <span>AUTO MASUK LOBY</span> • 10K <span>ALL YOU CAN EAT</span> • LINK BAYAR <span>ADA DI BIO</span> • FOLLOW <span>AA.HADITRICOSWARA</span> • MABAR <span>PENURUN BINTANG</span> • 2K <span>AUTO MASUK LOBY</span> • 10K <span>ALL YOU CAN EAT</span> • LINK BAYAR <span>ADA DI BIO</span> • FOLLOW <span>AA.HADITRICOSWARA</span> •
+          </div>
+          <div class="marquee-text">
+            MABAR <span>PENURUN BINTANG</span> • 2K <span>AUTO MASUK LOBY</span> • 10K <span>ALL YOU CAN EAT</span> • LINK BAYAR <span>ADA DI BIO</span> • FOLLOW <span>AA.HADITRICOSWARA</span> • MABAR <span>PENURUN BINTANG</span> • 2K <span>AUTO MASUK LOBY</span> • 10K <span>ALL YOU CAN EAT</span> • LINK BAYAR <span>ADA DI BIO</span> • FOLLOW <span>AA.HADITRICOSWARA</span> •
+          </div>
+        </div>
       </div>
-      <p class="payment-info"><strong>Pembayaran:</strong> Link Sociabuzz ada di bio, atau scan barcode di layar ini menggunakan kamera HP.</p>
-    </section>
-  </main>
+    </div>
+
+  </section>
+
+</div>
+
 </body>
 </html>
